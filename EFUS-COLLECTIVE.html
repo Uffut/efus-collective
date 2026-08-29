@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Efus Collective | Discover Addis with a Friend</title>
+
+    <style>
+
+        /* GENERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --dark-purple: #13051e;
+            --purple: #210b32;
+            --light-purple: #35144b;
+            --gold: #d6ae3b;
+            --light-gold: #f3d36b;
+            --red: #c91f35;
+            --white: #ffffff;
+            --gray: #d8d1dc;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--dark-purple);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(19, 5, 30, 0.97);
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .logo-brand {
+            text-decoration: none;
+        }
+
+        .company-name {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: bold;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+        }
+
+        nav ul a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover {
+            color: var(--gold);
+        }
+
+
+        /* HERO */
+
+        .hero {
+            min-height: 90vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 100px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(19, 5, 30, 0.82),
+                    rgba(19, 5, 30, 0.92)
+                ),
+                url("https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: clamp(50px, 8vw, 90px);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .hero-tagline {
+            color: var(--light-gold);
+            font-size: 19px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            margin: auto;
+            margin-bottom: 35px;
+            font-size: 20px;
+            color: var(--gray);
+        }
+
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+
+            background: var(--red);
+            color: white;
+
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--dark-purple);
+            transform: translateY(-3px);
+        }
+
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-size: 17px;
+        }
+
+
+        /* ABOUT */
+
+        .about {
+            background: var(--purple);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about p {
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        .motto {
+            color: var(--light-gold);
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-style: italic;
+        }
+
+
+        /* EXPERIENCES */
+
+        .experience-information {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .experience-information h3 {
+            color: var(--light-gold);
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .experience-information p {
+            color: var(--gray);
+        }
+
+        .packages-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(310px, 1fr));
+
+            gap: 25px;
+        }
+
+        .package-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    #29103b,
+                    #13051e
+                );
+
+            border: 1px solid var(--gold);
+            border-radius: 18px;
+
+            padding: 22px;
+
+            transition: 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(214, 174, 59, 0.2);
+        }
+
+        .number {
+            width: 45px;
+            height: 45px;
+
+            background: var(--gold);
+            color: var(--dark-purple);
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 20px;
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+        .package-title {
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .package-image {
+            width: 100%;
+            height: 210px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+
+            margin-bottom: 15px;
+        }
+
+        .package-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: var(--light-gold);
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .per-hour {
+            color: var(--gray);
+            font-size: 13px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .features li {
+            color: var(--gray);
+            margin: 7px 0;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: var(--gold);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .package-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+
+        /* IMPORTANT INFORMATION */
+
+        .important {
+            background: var(--purple);
+        }
+
+        .important-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 20px;
+        }
+
+        .important-card {
+            text-align: center;
+
+            border: 1px solid var(--gold);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .important-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .important-card p {
+            color: var(--gray);
+        }
+
+
+        /* REVIEWS */
+
+        .reviews-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--purple);
+
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+
+            padding: 25px;
+
+            transition: 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .review-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .review-card strong {
+            color: var(--light-gold);
+        }
+
+
+        /* BOOKING */
+
+        .booking {
+            background:
+                linear-gradient(
+                    145deg,
+                    #35144b,
+                    #13051e
+                );
+        }
+
+        form {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            color: var(--light-gold);
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+
+            padding: 15px;
+            margin-bottom: 20px;
+
+            background: #180724;
+            color: white;
+
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+
+            font-size: 16px;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        form button {
+            width: 100%;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-booking {
+            display: block;
+            width: 100%;
+
+            padding: 15px;
+
+            text-align: center;
+
+            background: var(--gold);
+            color: var(--dark-purple);
+
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .whatsapp-booking:hover {
+            background: var(--red);
+            color: white;
+        }
+
+
+        /* CONTACT */
+
+        .contact {
+            background: var(--purple);
+            text-align: center;
+        }
+
+        .contact p {
+            color: var(--gray);
+            margin: 15px;
+        }
+
+        .contact a {
+            color: var(--light-gold);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+
+        /* WHATSAPP BUTTON */
+
+        .whatsapp-float {
+            position: fixed;
+
+            bottom: 25px;
+            right: 25px;
+
+            width: 60px;
+            height: 60px;
+
+            background: var(--red);
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+
+            text-decoration: none;
+
+            font-size: 28px;
+
+            z-index: 999;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0, 0, 0, 0.4);
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            padding: 40px 20px;
+
+            background: #0c0313;
+
+            border-top: 1px solid var(--gold);
+        }
+
+        .footer-title {
+            color: var(--gold);
+
+            font-family: Georgia, serif;
+
+            font-size: 25px;
+            font-style: italic;
+
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: var(--gray);
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .company-name {
+                font-size: 24px;
+            }
+
+            section {
+                padding: 70px 6%;
+            }
+
+            .section-title {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="#home" class="logo-brand">
+
+            <span class="company-name">
+                Efus Collective
+            </span>
+
+        </a>
+
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#experiences">Experiences</a>
+            </li>
+
+            <li>
+                <a href="#reviews">Reviews</a>
+            </li>
+
+            <li>
+                <a href="#booking">Book Now</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Efus Collective
+            </h1>
+
+            <p class="hero-tagline">
+                DISCOVER ADDIS WITH A FRIEND
+            </p>
+
+            <p class="hero-description">
+                Explore Addis Ababa and Ethiopia through
+                friendly, personalized, cultural and
+                unforgettable experiences.
+            </p>
+
+            <a href="#experiences" class="btn">
+                Explore Experiences
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <h2 class="section-title">
+                About Efus Collective
+            </h2>
+
+            <p>
+
+                Efus Collective is a tour and guide company
+                based in Addis Ababa, Ethiopia, created to help
+                visitors and tourists discover the beauty,
+                culture, history, and everyday life of Addis
+                and Ethiopia in a friendly and personal way.
+
+                <br><br>
+
+                <span class="motto">
+                    "Discover Addis with a Friend."
+                </span>
+
+                <br><br>
+
+                At Efus Collective, we believe that exploring
+                a new city should feel exciting, comfortable
+                and personal.
+
+                <br><br>
+
+                We don't want you to feel like you are simply
+                following a guide. We want you to experience
+                Addis with someone who helps you feel welcome
+                and connected to the city.
+
+                <br><br>
+
+                From culture and history to food, nightlife,
+                nature and hidden gems, we create experiences
+                that help you discover Addis Ababa in an
+                authentic and unforgettable way.
+
+                <br><br>
+
+                Whether you are visiting Ethiopia for the first
+                time or simply want to explore Addis differently,
+                Efus Collective is here to help you create
+                beautiful memories.
+
+                <br><br>
+
+                <strong>
+                    You don't just visit Addis.
+                    You discover it with a friend.
+                </strong>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- EXPERIENCES -->
+
+    <section id="experiences">
+
+        <h2 class="section-title">
+            Curated Addis Experiences
+        </h2>
+
+        <p class="section-description">
+            Personalized • Private • Cultural
+        </p>
+
+
+        <div class="experience-information">
+
+            <h3>
+                Maximum 4 Guests Per Experience
+            </h3>
+
+            <p>
+                Transportation and a personal guide
+                are included in all experiences.
+            </p>
+
+        </div>
+
+
+        <div class="packages-grid">
+
+
+            <!-- EXPERIENCE 1 -->
+
+            <div class="package-card">
+
+                <div class="number">1</div>
+
+                <h3 class="package-title">
+                    Sacred Addis
+                </h3>
+
+                <p>
+                    Explore historic churches, mosques
+                    and spiritual landmarks that reflect
+                    the soul of Addis Ababa.
+                </p>
+
+                <div class="price">$12</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Churches</li>
+                    <li>Mosques</li>
+                    <li>Spiritual Landmarks</li>
+                    <li>Personal Cultural Experience</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 2 -->
+
+            <div class="package-card">
+
+                <div class="number">2</div>
+
+                <h3 class="package-title">
+                    Coffee & Culture
+                </h3>
+
+                <p>
+                    Experience authentic Ethiopian coffee,
+                    culture, conversations and local lifestyle.
+                </p>
+
+                <div class="price">$12</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Traditional Coffee Ceremony</li>
+                    <li>Ethiopian Culture</li>
+                    <li>Local Lifestyle</li>
+                    <li>Authentic Atmosphere</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 3 -->
+
+            <div class="package-card">
+
+                <div class="number">3</div>
+
+                <h3 class="package-title">
+                    Mercato & Markets
+                </h3>
+
+                <p>
+                    Discover the energy of local markets
+                    and experience shopping, culture
+                    and daily life.
+                </p>
+
+                <div class="price">$12</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Mercato Experience</li>
+                    <li>Local Shopping Areas</li>
+                    <li>Hidden Streets</li>
+                    <li>Real Addis Atmosphere</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 4 -->
+
+            <div class="package-card">
+
+                <div class="number">4</div>
+
+                <h3 class="package-title">
+                    Icons of Addis
+                </h3>
+
+                <p>
+                    Visit iconic places, museums,
+                    historical landmarks and important
+                    attractions.
+                </p>
+
+                <div class="price">$12</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Friendship Park</li>
+                    <li>Piazza Area</li>
+                    <li>Museums</li>
+                    <li>Historical Landmarks</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 5 -->
+
+            <div class="package-card">
+
+                <div class="number">5</div>
+
+                <h3 class="package-title">
+                    Entoto Highlands
+                </h3>
+
+                <p>
+                    Enjoy mountain roads, fresh air,
+                    nature and beautiful views of Addis.
+                </p>
+
+                <div class="price">$16</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Entoto Park</li>
+                    <li>Entoto Mountains</li>
+                    <li>Mountain Views</li>
+                    <li>Nature Experience</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 6 -->
+
+            <div class="package-card">
+
+                <div class="number">6</div>
+
+                <h3 class="package-title">
+                    Night Walk Through Addis
+                </h3>
+
+                <p>
+                    Experience Addis after dark with
+                    nightlife, city lights, music,
+                    cafes and restaurants.
+                </p>
+
+                <div class="price">$16</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Addis Nightlife</li>
+                    <li>Evening City Experience</li>
+                    <li>Skyline & City Lights</li>
+                    <li>Local Restaurants</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 7 -->
+
+            <div class="package-card">
+
+                <div class="number">7</div>
+
+                <h3 class="package-title">
+                    Modern Ethiopia
+                </h3>
+
+                <p>
+                    Discover the modern side of Addis
+                    through architecture, business districts
+                    and innovation.
+                </p>
+
+                <div class="price">$16</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Modern Architecture</li>
+                    <li>Business Districts</li>
+                    <li>Innovation Areas</li>
+                    <li>Contemporary Addis</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 8 -->
+
+            <div class="package-card">
+
+                <div class="number">8</div>
+
+                <h3 class="package-title">
+                    Bespoke Private Experience
+                </h3>
+
+                <p>
+                    A completely customized private
+                    experience designed around your
+                    interests and travel style.
+                </p>
+
+                <div class="price">$21</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Fully Customized</li>
+                    <li>Flexible Schedule</li>
+                    <li>Private Experience</li>
+                    <li>Tailored To Your Interests</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 9 -->
+
+            <div class="package-card">
+
+                <div class="number">9</div>
+
+                <h3 class="package-title">
+                    Adventure in Addis
+                </h3>
+
+                <p>
+                    Enjoy exciting activities and outdoor
+                    experiences around Addis Ababa.
+                </p>
+
+                <div class="price">$21</div>
+
+                <div class="per-hour">
+                    PER HOUR
+                </div>
+
+                <ul class="features">
+                    <li>Events & Culture</li>
+                    <li>Golf Experience</li>
+                    <li>Horse Riding</li>
+                    <li>Picnic Experience</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+            <!-- EXPERIENCE 10 -->
+
+            <div class="package-card">
+
+                <div class="number">10</div>
+
+                <h3 class="package-title">
+                    Bishoftu Lake Adventure
+                </h3>
+
+                <img
+                    class="package-image"
+                    src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=800&q=80"
+                    alt="Bishoftu Lake Experience"
+                >
+
+                <p>
+                    Escape Addis Ababa and enjoy a relaxing
+                    adventure in beautiful Bishoftu, located
+                    approximately 1 to 1.5 hours away.
+                </p>
+
+                <div class="price">
+                    $60
+                </div>
+
+                <div class="per-hour">
+                    PER PERSON
+                </div>
+
+                <ul class="features">
+                    <li>1–1.5 Hour Drive from Addis Ababa</li>
+                    <li>Swimming Experience</li>
+                    <li>Boat & Lake Experience</li>
+                    <li>Fish Experience</li>
+                    <li>Beautiful Lake Views</li>
+                    <li>Relaxing Day Trip</li>
+                </ul>
+
+                <a href="#booking" class="btn">
+                    Book This Experience
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- IMPORTANT INFORMATION -->
+
+    <section class="important">
+
+        <h2 class="section-title">
+            Important Information
+        </h2>
+
+        <div class="important-grid">
+
+            <div class="important-card">
+
+                <h3>Maximum 4 Guests</h3>
+
+                <p>
+                    Personal and comfortable
+                    experiences.
+                </p>
+
+            </div>
+
+
+            <div class="important-card">
+
+                <h3>Transportation</h3>
+
+                <p>
+                    Transportation and a personal
+                    guide are included.
+                </p>
+
+            </div>
+
+
+            <div class="important-card">
+
+                <h3>Entrance Fees</h3>
+
+                <p>
+                    Entrance fees are not included
+                    unless stated otherwise.
+                </p>
+
+            </div>
+
+
+            <div class="important-card">
+
+                <h3>Advance Booking</h3>
+
+                <p>
+                    Please book your experience
+                    in advance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- REVIEWS -->
+
+    <section id="reviews">
+
+        <h2 class="section-title">
+            What Our Guests Say
+        </h2>
+
+        <p class="section-description">
+            Here are some of the things our guests
+            appreciate about their experience with us.
+        </p>
+
+
+        <div class="reviews-grid">
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "The best part was how friendly and welcoming
+                    everything felt. It truly felt like exploring
+                    Addis with a friend, not just following a guide."
+                </p>
+
+                <strong>
+                    — Guest
+                </strong>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "They were always on time, organized and
+                    professional. Everything was well planned
+                    and we had a wonderful experience."
+                </p>
+
+                <strong>
+                    — Guest
+                </strong>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "Efus Collective is different from other
+                    tour experiences. It felt personal,
+                    relaxed, authentic and genuinely special."
+                </p>
+
+                <strong>
+                    — Guest
+                </strong>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "Friendly, professional and always on point.
+                    We felt comfortable from the beginning
+                    and enjoyed every part of our experience."
+                </p>
+
+                <strong>
+                    — Guest
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BOOKING -->
+
+    <section class="booking" id="booking">
+
+        <h2 class="section-title">
+            Book Your Experience
+        </h2>
+
+        <p class="section-description">
+            Fill in the information below
+            and send us your booking request.
+        </p>
+
+
+        <form id="bookingForm">
+
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your full name"
+                required
+            >
+
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label>Phone / WhatsApp Number</label>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter your phone number"
+                required
+            >
+
+
+            <label>Select Experience</label>
+
+            <select id="experience" required>
+
+                <option value="">
+                    Choose an experience
+                </option>
+
+                <option>
+                    1. Sacred Addis — $12/hour
+                </option>
+
+                <option>
+                    2. Coffee & Culture — $12/hour
+                </option>
+
+                <option>
+                    3. Mercato & Markets — $12/hour
+                </option>
+
+                <option>
+                    4. Icons of Addis — $12/hour
+                </option>
+
+                <option>
+                    5. Entoto Highlands — $16/hour
+                </option>
+
+                <option>
+                    6. Night Walk Through Addis — $16/hour
+                </option>
+
+                <option>
+                    7. Modern Ethiopia — $16/hour
+                </option>
+
+                <option>
+                    8. Bespoke Private Experience — $21/hour
+                </option>
+
+                <option>
+                    9. Adventure in Addis — $21/hour
+                </option>
+
+                <option>
+                    10. Bishoftu Lake Adventure — $60 per person
+                </option>
+
+            </select>
+
+
+            <label>Number of Hours</label>
+
+            <input
+                type="number"
+                id="hours"
+                min="1"
+                placeholder="How many hours?"
+                required
+            >
+
+
+            <label>Number of Guests</label>
+
+            <select id="guests" required>
+
+                <option value="">
+                    Select number of guests
+                </option>
+
+                <option>1 Guest</option>
+                <option>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4 Guests</option>
+
+            </select>
+
+
+            <label>Preferred Date</label>
+
+            <input
+                type="date"
+                id="date"
+                required
+            >
+
+
+            <label>Additional Information</label>
+
+            <textarea
+                id="message"
+                placeholder="Tell us about your interests or special requests..."
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="btn"
+            >
+                Send Booking by Email
+            </button>
+
+
+            <a
+                href="#"
+                id="whatsappBooking"
+                class="whatsapp-booking"
+            >
+                Send Booking on WhatsApp
+            </a>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- CONTACT -->
+
+    <section class="contact">
+
+        <h2 class="section-title">
+            Contact Us
+        </h2>
+
+
+        <p>
+
+            Email:
+
+            <a href="mailto:efrataazene5@gmail.com">
+                efrataazene5@gmail.com
+            </a>
+
+        </p>
+
+
+        <p>
+
+            Phone:
+
+            <a href="tel:+251978810063">
+                +251 978 810 063
+            </a>
+
+        </p>
+
+
+        <p>
+
+            Instagram:
+
+            <a
+                href="https://www.instagram.com/efus_collective_tour?igsi=MWZwZnlzMHN3M2RkNQ%3D%3D&utm_source=qr"
+                target="_blank"
+            >
+                @efus_collective_tour
+            </a>
+
+        </p>
+
+    </section>
+
+
+
+    <!-- FLOATING WHATSAPP -->
+
+    <a
+        href="https://wa.me/251978810063"
+        target="_blank"
+        class="whatsapp-float"
+    >
+        💬
+    </a>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-title">
+            Efus Collective
+        </div>
+
+        <p>
+            Discover Addis with a Friend
+        </p>
+
+        <br>
+
+        <p>
+            © 2026 Efus Collective.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const form =
+            document.getElementById("bookingForm");
+
+        const whatsappButton =
+            document.getElementById("whatsappBooking");
+
+
+        function getBookingInformation() {
+
+            const name =
+                document.getElementById("name").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            const phone =
+                document.getElementById("phone").value;
+
+            const experience =
+                document.getElementById("experience").value;
+
+            const hours =
+                document.getElementById("hours").value;
+
+            const guests =
+                document.getElementById("guests").value;
+
+            const date =
+                document.getElementById("date").value;
+
+            const message =
+                document.getElementById("message").value;
+
+
+            return {
+
+                name,
+                email,
+                phone,
+                experience,
+                hours,
+                guests,
+                date,
+                message
+
+            };
+
+        }
+
+
+        /* EMAIL BOOKING */
+
+        form.addEventListener(
+            "submit",
+
+            function(event) {
+
+                event.preventDefault();
+
+
+                const booking =
+                    getBookingInformation();
+
+
+                const subject =
+                    "New Booking Request - Efus Collective";
+
+
+                const body =
+
+                    "NEW BOOKING REQUEST\n\n" +
+
+                    "Name: " +
+                    booking.name + "\n\n" +
+
+                    "Email: " +
+                    booking.email + "\n\n" +
+
+                    "Phone: " +
+                    booking.phone + "\n\n" +
+
+                    "Experience: " +
+                    booking.experience + "\n\n" +
+
+                    "Number of Hours: " +
+                    booking.hours + "\n\n" +
+
+                    "Number of Guests: " +
+                    booking.guests + "\n\n" +
+
+                    "Preferred Date: " +
+                    booking.date + "\n\n" +
+
+                    "Additional Information:\n" +
+                    booking.message;
+
+
+                window.location.href =
+
+                    "mailto:efrataazene5@gmail.com" +
+
+                    "?subject=" +
+
+                    encodeURIComponent(subject) +
+
+                    "&body=" +
+
+                    encodeURIComponent(body);
+
+            }
+
+        );
+
+
+        /* WHATSAPP BOOKING */
+
+        whatsappButton.addEventListener(
+
+            "click",
+
+            function(event) {
+
+                event.preventDefault();
+
+
+                const booking =
+                    getBookingInformation();
+
+
+                const text =
+
+                    "Hello Efus Collective! I would like to book an experience.\n\n" +
+
+                    "Name: " +
+                    booking.name + "\n\n" +
+
+                    "Email: " +
+                    booking.email + "\n\n" +
+
+                    "Phone: " +
+                    booking.phone + "\n\n" +
+
+                    "Experience: " +
+                    booking.experience + "\n\n" +
+
+                    "Number of Hours: " +
+                    booking.hours + "\n\n" +
+
+                    "Number of Guests: " +
+                    booking.guests + "\n\n" +
+
+                    "Preferred Date: " +
+                    booking.date + "\n\n" +
+
+                    "Additional Information: " +
+                    booking.message;
+
+
+                const whatsappURL =
+
+                    "https://wa.me/251978810063?text=" +
+
+                    encodeURIComponent(text);
+
+
+                window.open(
+                    whatsappURL,
+                    "_blank"
+                );
+
+            }
+
+        );
+
+    </script>
+
+
+</body>
+
+</html>
